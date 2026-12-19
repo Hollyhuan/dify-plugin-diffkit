@@ -1,0 +1,37 @@
+version: 0.1.0
+type: plugin
+author: hollyhuan
+name: diffkit
+label:
+  en_US: DiffKit
+  zh_Hans: DiffKit 差异对比
+description:
+  en_US: Compare text and JSON locally in Dify workflows with unified diffs, RFC 6902 JSON Patch, and similarity scores. Runs entirely offline with no API key.
+  zh_Hans: 在 Dify 工作流中本地对比文本与 JSON 差异，生成 Unified Diff、RFC 6902 JSON Patch 和相似度评分，完全离线运行，无需 API Key。
+created_at: "2026-12-19T13:00:00+08:00"
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/diffkit.yaml
+tags:
+  - productivity
+  - utilities
+meta:
+  version: 0.0.1
+  minimum_dify_version: "1.0.0"
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+privacy: PRIVACY.md
+contact: 124025617+Hollyhuan@users.noreply.github.com
+repo: https://github.com/Hollyhuan/dify-plugin-diffkit
+verified: false

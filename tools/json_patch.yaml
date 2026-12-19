@@ -1,0 +1,37 @@
+identity:
+  name: json_patch
+  author: hollyhuan
+  label:
+    en_US: Apply JSON Patch
+    zh_Hans: 应用 JSON Patch
+description:
+  human:
+    en_US: Apply an RFC 6902 JSON Patch (add, remove, replace, move, copy, test) to a JSON document. Works directly with the patch output from JSON Diff.
+    zh_Hans: 将 RFC 6902 JSON Patch（add、remove、replace、move、copy、test）应用到 JSON 文档上，可直接配合 JSON Diff 的输出使用。
+  llm: Apply an RFC 6902 JSON Patch array to a target JSON document and return the updated JSON. Supports add, remove, replace, move, copy, and test operations. Fails atomically if any operation or test fails.
+parameters:
+  - name: target_json
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Target JSON
+      zh_Hans: 目标 JSON
+    human_description:
+      en_US: The JSON document to modify.
+      zh_Hans: 需要修改的原始 JSON 字符串。
+    llm_description: The JSON string to apply the patch to.
+  - name: patch
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: JSON Patch
+      zh_Hans: JSON Patch
+    human_description:
+      en_US: 'An RFC 6902 JSON Patch array, e.g. [{"op": "replace", "path": "/status", "value": "done"}].'
+      zh_Hans: 'RFC 6902 JSON Patch 数组，例如 [{"op": "replace", "path": "/status", "value": "done"}]。'
+    llm_description: 'An RFC 6902 JSON Patch array string, e.g. [{"op": "replace", "path": "/status", "value": "done"}].'
+extra:
+  python:
+    source: tools/json_patch.py

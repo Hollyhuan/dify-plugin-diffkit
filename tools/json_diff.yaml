@@ -1,0 +1,73 @@
+identity:
+  name: json_diff
+  author: hollyhuan
+  label:
+    en_US: JSON Diff
+    zh_Hans: JSON 差异对比
+description:
+  human:
+    en_US: Compare two JSON values and generate an RFC 6902 JSON Patch, a flat list of path-level changes, or a Markdown summary table. Optionally ignore volatile paths such as timestamps.
+    zh_Hans: 对比两个 JSON，生成 RFC 6902 JSON Patch、按路径列出的变更列表或 Markdown 汇总表，支持忽略时间戳等易变字段。
+  llm: Compare two JSON documents (objects, arrays, or primitives) and return an RFC 6902 JSON Patch plus per-path before/after changes. Supports ignoring specific JSON Pointer paths such as /updated_at.
+parameters:
+  - name: original_json
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Original JSON
+      zh_Hans: 原始 JSON
+    human_description:
+      en_US: Baseline JSON text (for example, an upstream Object variable serialized as JSON).
+      zh_Hans: 基准 JSON 字符串（例如上游节点输出的 Object 变量序列化后的 JSON）。
+    llm_description: Baseline JSON string to compare from.
+  - name: modified_json
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Modified JSON
+      zh_Hans: 修改后 JSON
+    human_description:
+      en_US: Updated JSON text to compare against the original.
+      zh_Hans: 需要与原始 JSON 对比的新 JSON 字符串。
+    llm_description: Updated JSON string to compare against the original.
+  - name: ignore_paths
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Ignore paths
+      zh_Hans: 忽略路径
+    human_description:
+      en_US: Optional JSON Pointer paths to exclude, one per line or comma-separated (e.g. /updated_at or /meta/request_id).
+      zh_Hans: 可选，需要忽略的 JSON Pointer 路径，每行一个或用逗号分隔（例如 /updated_at、/meta/request_id）。
+    llm_description: Optional newline- or comma-separated JSON Pointer paths to exclude from comparison, e.g. /updated_at.
+  - name: output_format
+    type: select
+    required: false
+    form: form
+    default: patch
+    label:
+      en_US: Text output format
+      zh_Hans: 文本输出格式
+    human_description:
+      en_US: Format of the human-readable output. The JSON output always contains the RFC 6902 patch and change list.
+      zh_Hans: 文本输出的格式。JSON 输出中始终包含 RFC 6902 Patch 和变更列表。
+    llm_description: "Text output format: patch, tree, or markdown."
+    options:
+      - value: patch
+        label:
+          en_US: RFC 6902 JSON Patch
+          zh_Hans: RFC 6902 JSON Patch
+      - value: tree
+        label:
+          en_US: Path change list
+          zh_Hans: 路径变更列表
+      - value: markdown
+        label:
+          en_US: Markdown table
+          zh_Hans: Markdown 表格
+extra:
+  python:
+    source: tools/json_diff.py

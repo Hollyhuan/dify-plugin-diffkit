@@ -1,0 +1,86 @@
+identity:
+  name: text_similarity
+  author: hollyhuan
+  label:
+    en_US: Text Similarity
+    zh_Hans: 文本相似度评分
+description:
+  human:
+    en_US: Score how similar two texts are (0 to 1) by character, word/CJK token, or line, with Levenshtein edit distance. Handy for LLM evaluation and deduplication workflows.
+    zh_Hans: 按字符、词/中文单字或行计算两段文本的相似度（0 到 1）与 Levenshtein 编辑距离，适合 LLM 评测和文本去重工作流。
+  llm: Compute a 0-to-1 similarity ratio and Levenshtein edit distance between two texts at character, word (including CJK characters), or line granularity. Useful for scoring LLM answers against a reference or detecting near-duplicates.
+parameters:
+  - name: text_a
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Text A
+      zh_Hans: 文本 A
+    human_description:
+      en_US: First text, such as a reference answer.
+      zh_Hans: 第一段文本，例如参考答案。
+    llm_description: First text to compare, such as a reference answer.
+  - name: text_b
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Text B
+      zh_Hans: 文本 B
+    human_description:
+      en_US: Second text, such as a model response.
+      zh_Hans: 第二段文本，例如模型输出。
+    llm_description: Second text to compare, such as a model response.
+  - name: granularity
+    type: select
+    required: false
+    form: form
+    default: character
+    label:
+      en_US: Granularity
+      zh_Hans: 对比粒度
+    human_description:
+      en_US: Unit used for comparison. Word mode treats each CJK character and each Latin word as a token.
+      zh_Hans: 用于计算的最小单位。词模式下每个中文字符和每个英文单词各计为一个词元。
+    llm_description: "Comparison unit: character, word, or line."
+    options:
+      - value: character
+        label:
+          en_US: Character
+          zh_Hans: 字符
+      - value: word
+        label:
+          en_US: Word / CJK token
+          zh_Hans: 词 / 中文单字
+      - value: line
+        label:
+          en_US: Line
+          zh_Hans: 行
+  - name: ignore_case
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Ignore case
+      zh_Hans: 忽略大小写
+    human_description:
+      en_US: Normalize letter case before comparing.
+      zh_Hans: 对比前统一忽略字母大小写。
+    llm_description: When true, letter case is ignored.
+  - name: ignore_whitespace
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Collapse whitespace
+      zh_Hans: 合并连续空白
+    human_description:
+      en_US: Collapse runs of whitespace into a single space and trim leading/trailing whitespace.
+      zh_Hans: 将连续空白字符合并为单个空格，并去除首尾空白。
+    llm_description: When true, collapses consecutive whitespace and trims ends.
+extra:
+  python:
+    source: tools/text_similarity.py

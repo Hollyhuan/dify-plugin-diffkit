@@ -1,0 +1,21 @@
+identity:
+  author: hollyhuan
+  name: diffkit
+  label:
+    en_US: DiffKit
+    zh_Hans: DiffKit 差异对比
+  description:
+    en_US: Compare text and JSON locally with unified diffs, RFC 6902 JSON Patch, and similarity scores. No API key required.
+    zh_Hans: 在本地对比文本与 JSON 差异，生成 Unified Diff、RFC 6902 JSON Patch 和相似度评分，无需 API Key。
+  icon: icon.svg
+  tags:
+    - productivity
+    - utilities
+tools:
+  - tools/text_diff.yaml
+  - tools/json_diff.yaml
+  - tools/json_patch.yaml
+  - tools/text_similarity.yaml
+extra:
+  python:
+    source: provider/diffkit.py

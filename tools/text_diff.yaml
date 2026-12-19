@@ -1,0 +1,114 @@
+identity:
+  name: text_diff
+  author: hollyhuan
+  label:
+    en_US: Text Diff
+    zh_Hans: 文本差异对比
+description:
+  human:
+    en_US: Compare two texts line by line and return a unified diff, Markdown report, side-by-side HTML table, or ndiff, plus line statistics.
+    zh_Hans: 逐行对比两段文本，输出 Unified Diff、Markdown 报告、双栏 HTML 表格或 ndiff，并返回增删行数等统计信息。
+  llm: Compare two texts and return their differences as a unified diff, Markdown report, HTML table, or ndiff, along with similarity ratio and added/removed line counts. Useful for reviewing AI edits or comparing prompt outputs.
+parameters:
+  - name: original
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Original text
+      zh_Hans: 原始文本
+    human_description:
+      en_US: The baseline text to compare from.
+      zh_Hans: 作为基准的原始文本。
+    llm_description: The baseline text to compare from.
+  - name: modified
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Modified text
+      zh_Hans: 修改后文本
+    human_description:
+      en_US: The updated text to compare against the original.
+      zh_Hans: 需要与原始文本对比的新文本。
+    llm_description: The updated text to compare against the original.
+  - name: output_format
+    type: select
+    required: false
+    form: form
+    default: unified
+    label:
+      en_US: Output format
+      zh_Hans: 输出格式
+    human_description:
+      en_US: Format of the human-readable text output. JSON statistics and unified diff are always returned in the JSON output.
+      zh_Hans: 文本输出的格式。JSON 输出中始终包含统计信息和 Unified Diff。
+    llm_description: "Text output format: unified, markdown, html, or ndiff."
+    options:
+      - value: unified
+        label:
+          en_US: Unified diff
+          zh_Hans: Unified diff
+      - value: markdown
+        label:
+          en_US: Markdown report
+          zh_Hans: Markdown 报告
+      - value: html
+        label:
+          en_US: Side-by-side HTML
+          zh_Hans: 双栏 HTML
+      - value: ndiff
+        label:
+          en_US: ndiff
+          zh_Hans: ndiff
+  - name: context_lines
+    type: number
+    required: false
+    form: form
+    default: 3
+    label:
+      en_US: Context lines
+      zh_Hans: 上下文行数
+    human_description:
+      en_US: Number of unchanged lines around each change (0-20).
+      zh_Hans: 每处变更前后保留的未修改行数（0-20）。
+    llm_description: Number of unchanged context lines around each change, from 0 to 20.
+  - name: ignore_whitespace
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Ignore trailing whitespace
+      zh_Hans: 忽略行尾空白
+    human_description:
+      en_US: Ignore trailing spaces/tabs and CRLF vs LF line ending differences.
+      zh_Hans: 忽略行尾空格、Tab 以及 CRLF 与 LF 换行符差异。
+    llm_description: When true, ignores trailing spaces/tabs and line-ending differences.
+  - name: from_label
+    type: string
+    required: false
+    form: form
+    default: original
+    label:
+      en_US: Original label
+      zh_Hans: 原始文本标签
+    human_description:
+      en_US: Header label for the original text in the diff output.
+      zh_Hans: 差异输出中原始文本的标题标签。
+    llm_description: Header label for the original text.
+  - name: to_label
+    type: string
+    required: false
+    form: form
+    default: modified
+    label:
+      en_US: Modified label
+      zh_Hans: 修改后文本标签
+    human_description:
+      en_US: Header label for the modified text in the diff output.
+      zh_Hans: 差异输出中修改后文本的标题标签。
+    llm_description: Header label for the modified text.
+extra:
+  python:
+    source: tools/text_diff.py
